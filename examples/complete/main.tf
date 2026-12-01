@@ -1,7 +1,3 @@
-resource "aws_scheduler_schedule_group" "group" {
-  name = "group"
-}
-
 module "cron" {
   source = "project-init/worker-service/aws"
   # Project Init recommends pinning every module to a specific version
@@ -9,8 +5,7 @@ module "cron" {
 
   environment  = "staging"
   service_name = "service"
-  # group_name   = aws_scheduler_schedule_group.group.name
-  cron_name = "cron"
+  cron_name    = "cron"
 
   schedule_expression = "rate(30 minutes)"
   # schedule_enabled    = false

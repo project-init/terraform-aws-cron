@@ -24,24 +24,17 @@ variable "service_name" {
 ### Cron
 ########################################################################################################################
 
-variable "group_name" {
-  type        = string
-  nullable    = true
-  default     = null
-  description = "The group name of the scheduler."
-}
-
 variable "schedule_expression" {
   type        = string
   nullable    = false
-  description = "The cron schedule expression for the task."
+  description = "The schedule expression for the task, e.g. cron(0 12 * * ? *) or rate(30 minutes). Evaluated in UTC."
 }
 
 variable "schedule_enabled" {
   type        = bool
   nullable    = false
   default     = true
-  description = "Whether the EventBridge schedule is enabled. Set to false to deploy the role and task without runs."
+  description = "Whether the EventBridge rule is enabled. Set to false to deploy the role and task without runs."
 }
 
 ########################################################################################################################
