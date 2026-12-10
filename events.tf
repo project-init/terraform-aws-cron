@@ -20,7 +20,7 @@ resource "aws_cloudwatch_event_target" "cron" {
   rule      = aws_cloudwatch_event_rule.cron.name
   target_id = "${var.cron_name}-ecs-task"
   arn       = var.ecs_cluster_arn
-  role_arn  = aws_iam_role.cron.arn
+  role_arn  = aws_iam_role.events.arn
 
   ecs_target {
     task_count = 1
@@ -53,4 +53,7 @@ resource "aws_cloudwatch_event_target" "cron" {
     maximum_event_age_in_seconds = 300
     maximum_retry_attempts       = 10
   }
+
+  # The role must hold its permissions before the next scheduled run uses it.
+  depends_on = [aws_iam_role_policy.events]
 }
