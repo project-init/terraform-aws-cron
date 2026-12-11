@@ -1,5 +1,5 @@
 module "cron" {
-  source = "project-init/worker-service/aws"
+  source = "project-init/cron/aws"
   # Project Init recommends pinning every module to a specific version
   # version = "vX.X.X"
 
